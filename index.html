@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Roll to Know – Support</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 640px; margin: 0 auto;
+    padding: 32px 20px 64px; line-height: 1.6; color: #2a1a10; background: #f5ead6; }
+  h1, h2 { font-family: Baskerville, "Libre Baskerville", ui-serif, Georgia, serif; font-weight: 500; }
+  h1 { font-size: 1.8rem; margin-bottom: 0.2em; font-style: italic; }
+  h2 { font-size: 1.2rem; margin-top: 2em; }
+  p, li { margin: 0.5em 0; }
+  a { color: #8a3a1e; }
+  .lang { font-size: 0.9rem; line-height: 1.9; }
+  .lang a[aria-current] { font-weight: 600; text-decoration: none; }
+  hr { margin-top: 3em; border: none; border-top: 1px solid #c9a46a; }
+  footer { margin-top: 3em; font-size: 0.85rem; opacity: 0.7; }
+  html.js section:not(.nakyy), html.js section + hr { display: none; }
+  /* Tumma tila viimeisenä, jotta yleiset säännöt eivät voita sitä (muistikirja: tukisivupohjan tumma tila). */
+  @media (prefers-color-scheme: dark) {
+    body { color: #f1e4c8; background: #1b120c; }
+    h1 { color: #e9cf95; }
+    a { color: #e6b874; }
+    hr { border-top-color: #5a4430; }
+  }
+</style>
+<script>
+(function () {
+  var d = document.documentElement; d.className += ' js';
+  function valitse() {
+    var ids = Array.prototype.map.call(document.querySelectorAll('section[id]'), function (s) { return s.id; });
+    var h = decodeURIComponent(location.hash.slice(1)), k = ids.indexOf(h) >= 0 ? h : null;
+    (navigator.languages || [navigator.language]).forEach(function (l) {
+      if (k || !l) return; l = l.toLowerCase();
+      if (l.indexOf('zh') === 0) { k = 'zh-Hant'; return; }
+      if (l === 'pt-br') { k = 'pt-BR'; return; }
+      if (l.indexOf('pt') === 0) { k = 'pt-PT'; return; }
+      if (l.indexOf('no') === 0 || l.indexOf('nn') === 0) { k = 'nb'; return; }
+      var b = l.split('-')[0]; if (ids.indexOf(b) >= 0) k = b;
+    });
+    k = k || 'en';
+    ids.forEach(function (i) { document.getElementById(i).classList.toggle('nakyy', i === k); });
+    document.querySelectorAll('.lang a').forEach(function (a) {
+      if (a.getAttribute('href') === '#' + k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    d.lang = k;
+  }
+  window.addEventListener('hashchange', function () { valitse(); window.scrollTo(0, 0); });
+  document.addEventListener('DOMContentLoaded', valitse);
+})();
+</script>
+</head>
+<body>
+  <nav class="lang"><a href="#en">English</a> · <a href="#fi">Suomi</a> · <a href="#sv">Svenska</a> · <a href="#da">Dansk</a> · <a href="#nb">Norsk</a> · <a href="#de">Deutsch</a> · <a href="#nl">Nederlands</a> · <a href="#fr">Français</a> · <a href="#it">Italiano</a> · <a href="#es">Español</a> · <a href="#pt-BR">Português (Brasil)</a> · <a href="#pt-PT">Português (Portugal)</a> · <a href="#pl">Polski</a> · <a href="#cs">Čeština</a> · <a href="#hu">Magyar</a> · <a href="#ro">Română</a> · <a href="#el">Ελληνικά</a> · <a href="#tr">Türkçe</a> · <a href="#ru">Русский</a> · <a href="#uk">Українська</a> · <a href="#id">Bahasa Indonesia</a> · <a href="#ja">日本語</a> · <a href="#ko">한국어</a> · <a href="#zh-Hant">繁體中文</a></nav>
+  <section id="en" lang="en">
+    <h1>Roll to Know — Support</h1>
+    <p>Roll to Know is a question game for one phone passed around the table: for a couple, friends or a family, 2–6
+      players. Two dice choose the game and the level, and the others guess your answer before you reveal it. At the end a
+      sealed envelope tells how well you know each other, corrected for luck. No internet, no account and no ads.</p>
+
+    <h2>Questions</h2>
+    <p><strong>How do we start?</strong> Choose who is playing (couple, friends or family), write your names and tap Start
+      game. The player whose turn it is taps Roll the dice.</p>
+    <p><strong>What do the dice mean?</strong> The light die chooses the game: Never have I ever, True or made up, Guess me,
+      Which one?, Together or Joker. The blue die chooses the level: Light, Warm or Deep. Deep cards are personal, never
+      sexual.</p>
+    <p><strong>A card feels too personal.</strong> Tap Pass. Anyone can pass any card, at any time, without a reason.
+      Passing doesn’t count against you.</p>
+    <p><strong>Out loud or in secret?</strong> Out loud, the phone stays on the table and you answer out loud. In
+      secret, you hand the phone round: the one whose card it is picks the answer, then the guesser picks a guess, and the phone
+      reveals both.</p>
+    <p><strong>How is the result counted?</strong> Some guesses hit by pure luck, so the result compares your hits with
+      what luck alone would give. A short evening (fewer than four guesses) gives no verdict yet.</p>
+    <p><strong>Can we play on our own phones?</strong> Yes. Tap Play on your own phones: one player starts the game and
+      the others join it with a four-digit code. The phones connect directly to each other in the same room; nothing is
+      sent over the internet. iPhone asks for permission to find devices on the local network; the game needs it only
+      for this.</p>
+    <p><strong>The phones don’t find each other.</strong> Check that Local Network is allowed for Roll to Know in Settings
+      › Privacy &amp; Security › Local Network on every phone, keep the phones close to each other with Wi-Fi and
+      Bluetooth on, and check the code.</p>
+    <p><strong>The app closed in the middle of a game.</strong> Open it again: the game continues from the same card.</p>
+    <p><strong>How do I change the language or turn the sounds off?</strong> Tap Settings on the start screen or the
+      table.</p>
+    <p><strong>Where are our names and answers?</strong> Only on your phone. See the <a href="privacy.html#en">privacy
+      policy</a>.</p>
+
+    <h2>Contact</h2>
+    <p>Email <a href="mailto:tuki@someset.eu">tuki@someset.eu</a>. We usually reply within a few days.</p>
+    <p><a href="privacy.html#en">Privacy policy</a></p>
+  </section>
+  <hr />
+  <section id="fi" lang="fi">
+    <h1>Roll to Know — Tuki</h1>
+    <p>Roll to Know on kysymyspeli yhdelle puhelimelle, joka kiertää pöydän ympäri: pareille, ystäville tai perheelle,
+      2–6 pelaajaa. Kaksi noppaa valitsee pelin ja tason, ja muut arvaavat vastauksesi ennen kuin paljastat sen. Lopuksi
+      sinetöity kuori kertoo, kuinka hyvin tunnette toisenne, tuurin osuus huomioiden. Ei nettiä, tiliä eikä mainoksia.</p>
+
+    <h2>Kysymyksiä</h2>
+    <p><strong>Miten aloitamme?</strong> Valitse, kenen kanssa pelaatte (pari, ystävät tai perhe), kirjoittakaa nimet ja
+      napauta Aloita peli. Vuorossa oleva napauttaa Heitä nopat.</p>
+    <p><strong>Mitä nopat tarkoittavat?</strong> Vaalea noppa valitsee pelin: En ole koskaan, Totta vai tarua, Arvaa
+      minut, Kumpi?, Yhteinen tai Jokeri. Sininen noppa valitsee tason: Kevyt, Lämmin tai Syvä. Syvät kortit ovat
+      henkilökohtaisia, eivät koskaan seksuaalisia.</p>
+    <p><strong>Kortti tuntuu liian henkilökohtaiselta.</strong> Napauta Ohita. Kuka tahansa voi ohittaa minkä tahansa
+      kortin milloin vain, syytä kertomatta. Ohitus ei laske tulosta.</p>
+    <p><strong>Vastataanko ääneen vai salaa?</strong> Ääneen puhelin pysyy pöydällä ja vastaatte ääneen. Salaa puhelin
+      kiertää: kortin saanut valitsee vastauksen, sitten arvaaja valitsee arvauksen, ja puhelin paljastaa molemmat.</p>
+    <p><strong>Miten tulos lasketaan?</strong> Osa arvauksista osuu pelkällä tuurilla, joten tulos vertaa osumianne
+      siihen, mitä tuuri yksin antaisi. Lyhyt ilta (alle neljä arvausta) ei vielä anna arviota.</p>
+    <p><strong>Voimmeko pelata omilla puhelimilla?</strong> Voitte. Napauta Pelatkaa omilla puhelimilla: yksi aloittaa
+      pelin, ja muut liittyvät siihen nelinumeroisella koodilla. Puhelimet yhdistyvät suoraan toisiinsa samassa
+      huoneessa, eikä mitään lähetetä internetiin. iPhone kysyy lupaa löytää laitteita lähiverkosta; peli tarvitsee
+      sitä vain tähän.</p>
+    <p><strong>Puhelimet eivät löydä toisiaan.</strong> Tarkista jokaisesta puhelimesta, että Roll to Know saa käyttää
+      lähiverkkoa (Asetukset › Tietosuoja ja suojaus › Lähiverkko), pidä puhelimet lähellä toisiaan wifi
+      ja Bluetooth päällä, ja tarkista koodi.</p>
+    <p><strong>Sovellus sulkeutui kesken pelin.</strong> Avaa se uudelleen: peli jatkuu samasta kortista.</p>
+    <p><strong>Miten vaihdan kielen tai laitan äänet pois?</strong> Napauta Asetukset aloitusruudussa tai pöydällä.</p>
+    <p><strong>Missä nimemme ja vastauksemme ovat?</strong> Vain puhelimessanne. Katso
+      <a href="privacy.html#fi">tietosuojaseloste</a>.</p>
+
+    <h2>Yhteystiedot</h2>
+    <p>Sähköposti <a href="mailto:tuki@someset.eu">tuki@someset.eu</a>. Vastaamme yleensä muutamassa päivässä.</p>
+    <p><a href="privacy.html#fi">Tietosuojaseloste</a></p>
+  </section>
+  <hr />
+  <section id="sv" lang="sv">
+    <h1>Roll to Know — Support</h1>
+    <p>Roll to Know är ett frågespel för en telefon som skickas runt bordet: för ett par, vänner eller en familj, 2–6
+      spelare. Två tärningar väljer spel och nivå, och de andra gissar ditt svar innan du avslöjar det. På slutet visar ett
+      förseglat kuvert hur väl ni känner varandra, med turen borträknad. Inget internet, inget konto och inga annonser.</p>
+
+    <h2>Frågor</h2>
+    <p><strong>Hur börjar vi?</strong> Välj vilka som spelar (Par, Vänner eller Familj), skriv era namn och tryck på Starta
+      spelet. Den som står på tur trycker på Slå tärningarna.</p>
+    <p><strong>Vad betyder tärningarna?</strong> Den ljusa tärningen väljer spelet: Jag har aldrig, Sant eller påhittat,
+      Gissa mig, Vilken?, Tillsammans eller Joker. Den blå tärningen väljer nivån: Lätt, Varm eller Djup. Djupa kort är
+      personliga, aldrig sexuella.</p>
+    <p><strong>Ett kort känns för personligt.</strong> Tryck på Passa. Alla kan passa, på vilket kort som helst och när som helst, utan att säga varför. Att passa räknas inte emot dig.</p>
+    <p><strong>Högt eller i hemlighet?</strong> Spelar ni högt ligger telefonen kvar på bordet och ni svarar högt. Spelar ni i hemlighet skickas telefonen runt: den vars kort det är väljer svaret, sedan väljer den som gissar sin gissning, och telefonen
+      visar båda.</p>
+    <p><strong>Hur räknas resultatet?</strong> En del gissningar träffar rätt av ren tur, så resultatet jämför era träffar med
+      vad enbart tur skulle ge. En kort kväll (färre än fyra gissningar) ger inget omdöme ännu.</p>
+    <p><strong>Kan vi spela på våra egna telefoner?</strong> Ja. Tryck på Spela på egna telefoner: en spelare startar
+      spelet och de andra ansluter med en fyrsiffrig kod. Telefonerna kopplas direkt till varandra i samma rum; ingenting
+      skickas via internet. iPhone ber om lov att hitta enheter på det lokala nätverket; spelet behöver det bara till
+      detta.</p>
+    <p><strong>Telefonerna hittar inte varandra.</strong> Kontrollera på varje telefon att Roll to Know har tillgång till
+      lokalt nätverk under Inställningar › Integritet och säkerhet › Lokalt nätverk, håll telefonerna nära varandra med
+      wifi och Bluetooth påslagna och kontrollera koden.</p>
+    <p><strong>Appen stängdes mitt i ett spel.</strong> Öppna den igen: spelet fortsätter från samma kort.</p>
+    <p><strong>Hur byter jag språk eller stänger av ljuden?</strong> Tryck på Inställningar på startskärmen eller vid
+      bordet.</p>
+    <p><strong>Var finns våra namn och svar?</strong> Bara på er telefon. Se
+      <a href="privacy.html#sv">integritetspolicyn</a>.</p>
+
+    <h2>Kontakt</h2>
+    <p>E-post <a href="mailto:tuki@someset.eu">tuki@someset.eu</a>. Vi svarar oftast inom några dagar.</p>
+    <p><a href="privacy.html#sv">Integritetspolicy</a></p>
+  </section>
+  <hr />
+  <section id="da" lang="da">
+    <h1>Roll to Know — Support</h1>
+    <p>Roll to Know er et spørgsmålsspil til én telefon, der går rundt om bordet: for et par, venner eller en familie,
+      2–6 spillere. To terninger vælger spillet og niveauet, og de andre gætter dit svar, før du afslører det. Til sidst
+      viser en forseglet kuvert, hvor godt I kender hinanden, med heldet trukket fra. Intet internet, ingen konto og ingen
+      reklamer.</p>
+
+    <h2>Spørgsmål</h2>
+    <p><strong>Hvordan starter vi?</strong> Vælg, hvem der spiller (Par, Venner eller Familie), skriv jeres navne, og tryk
+      på Start spillet. Den, der har tur, trykker på Slå med terningerne.</p>
+    <p><strong>Hvad betyder terningerne?</strong> Den lyse terning vælger spillet: Jeg har aldrig, Sandt eller opdigtet,
+      Gæt mig, Hvilken?, Sammen eller Joker. Den blå terning vælger niveauet: Let, Varm eller Dyb. Dybe kort er
+      personlige, aldrig seksuelle.</p>
+    <p><strong>Et kort føles for personligt.</strong> Tryk på Pas. Alle kan sige pas til et hvilket som helst kort, når
+      som helst, uden at give en grund. Det tæller ikke imod dig at sige pas.</p>
+    <p><strong>Højt eller i hemmelighed?</strong> Spiller I højt, bliver telefonen liggende på bordet, og I svarer højt. Spiller I i hemmelighed, sendes telefonen rundt: den, hvis kort det er, vælger svaret, derefter vælger den, der gætter, sit gæt,
+      og telefonen viser begge.</p>
+    <p><strong>Hvordan beregnes resultatet?</strong> Nogle gæt rammer af rent held, så resultatet sammenligner jeres rigtige gæt med det, held alene ville give. En kort aften (færre end fire gæt) giver endnu ingen dom.</p>
+    <p><strong>Kan vi spille på vores egne telefoner?</strong> Ja. Tryk på Spil på hver jeres telefon: én spiller
+      starter spillet, og de andre deltager med en firecifret kode. Telefonerne forbindes direkte med hinanden i samme
+      rum; intet sendes over internettet. iPhone beder om tilladelse til at finde enheder på det lokale netværk; spillet
+      bruger det kun til dette.</p>
+    <p><strong>Telefonerne kan ikke finde hinanden.</strong> Tjek på hver telefon, at Roll to Know har adgang til lokalt
+      netværk under Indstillinger › Anonymitet & sikkerhed › Lokalt netværk, hold telefonerne tæt på hinanden med wi-fi
+      og Bluetooth slået til, og tjek koden.</p>
+    <p><strong>Appen lukkede midt i et spil.</strong> Åbn den igen: spillet fortsætter fra det samme kort.</p>
+    <p><strong>Hvordan skifter jeg sprog eller slår lydene fra?</strong> Tryk på Indstillinger på startskærmen eller ved
+      bordet.</p>
+    <p><strong>Hvor er vores navne og svar?</strong> Kun på jeres telefon. Se
+      <a href="privacy.html#da">privatlivspolitikken</a>.</p>
+
+    <h2>Kontakt</h2>
+    <p>E-mail <a href="mailto:tuki@someset.eu">tuki@someset.eu</a>. Vi svarer som regel inden for få dage.</p>
+    <p><a href="privacy.html#da">Privatlivspolitik</a></p>
+  </section>
+  <hr />
+  <section id="nb" lang="nb">
+    <h1>Roll to Know — Brukerstøtte</h1>
+    <p>Roll to Know er et spørsmålsspill for én telefon som sendes rundt bordet: for et par, venner eller en familie,
+      2–6 spillere. To terninger velger spillet og nivået, og de andre gjetter svaret ditt før du avslører det. Til slutt
+      viser en forseglet konvolutt hvor godt dere kjenner hverandre, med flaksen regnet bort. Uten internett, konto og reklame.</p>
+
+    <h2>Spørsmål</h2>
+    <p><strong>Hvordan begynner vi?</strong> Velg hvem som spiller (Par, Venner eller Familie), skriv navnene deres og
+      trykk på Start spillet. Den som har tur, trykker på Kast terningene.</p>
+    <p><strong>Hva betyr terningene?</strong> Den lyse terningen velger spillet: Jeg har aldri, Sant eller oppdiktet,
+      Gjett meg, Hvilken?, Sammen eller Joker. Den blå terningen velger nivået: Lett, Varm eller Dyp. Dype kort er
+      personlige, aldri seksuelle.</p>
+    <p><strong>Et kort føles for personlig.</strong> Trykk på Stå over. Alle kan stå over et hvilket som helst kort, når
+      som helst, uten å si hvorfor. Å stå over teller ikke mot deg.</p>
+    <p><strong>Høyt eller i hemmelighet?</strong> Spiller dere høyt, blir telefonen liggende på bordet, og dere svarer høyt. Spiller dere i hemmelighet, sendes telefonen rundt: den som har kortet, velger svaret, deretter velger den som gjetter, sin
+      gjetning, og telefonen viser begge.</p>
+    <p><strong>Hvordan regnes resultatet ut?</strong> Noen gjetninger treffer av ren flaks, så resultatet sammenligner
+      treffene deres med hva flaks alene ville gitt. En kort kveld (færre enn fire gjetninger) gir ingen dom ennå.</p>
+    <p><strong>Kan vi spille på egne telefoner?</strong> Ja. Trykk på Spill på egne telefoner: én spiller starter
+      spillet, og de andre blir med ved hjelp av en firesifret kode. Telefonene kobles direkte til hverandre i samme rom;
+      ingenting sendes over internett. iPhone ber om tillatelse til å finne enheter på det lokale nettverket; spillet
+      trenger det bare til dette.</p>
+    <p><strong>Telefonene finner ikke hverandre.</strong> Sjekk på hver telefon at Roll to Know har tilgang til lokalt
+      nettverk under Innstillinger › Personvern og sikkerhet › Lokalt nettverk, hold telefonene nær hverandre med wifi og
+      Bluetooth slått på, og sjekk koden.</p>
+    <p><strong>Appen lukket seg midt i et spill.</strong> Åpne den igjen: spillet fortsetter fra det samme kortet.</p>
+    <p><strong>Hvordan bytter jeg språk eller slår av lydene?</strong> Trykk på Innstillinger på startskjermen eller ved
+      bordet.</p>
+    <p><strong>Hvor er navnene og svarene våre?</strong> Bare på telefonen deres. Se
+      <a href="privacy.html#nb">personvernerklæringen</a>.</p>
+
+    <h2>Kontakt</h2>
+    <p>E-post <a href="mailto:tuki@someset.eu">tuki@someset.eu</a>. Vi svarer vanligvis innen noen få dager.</p>
+    <p><a href="privacy.html#nb">Personvernerklæring</a></p>
+  </section>
+  <hr />
+  <section id="de" lang="de">
+    <h1>Roll to Know — Support</h1>
+    <p>Roll to Know ist ein Fragespiel für ein Handy, das am Tisch herumgereicht wird: für ein Paar, Freunde oder eine
+      Familie, 2–6 Personen. Zwei Würfel bestimmen das Spiel und die Stufe, und die anderen raten deine Antwort, bevor du
+      sie aufdeckst. Am Ende verrät ein versiegelter Umschlag, wie gut ihr euch kennt – mit herausgerechnetem Glück. Kein
+      Internet, kein Konto und keine Werbung.</p>
+
+    <h2>Fragen</h2>
+    <p><strong>Wie fangen wir an?</strong> Wählt, wer spielt (Paar, Freunde oder Familie), gebt eure Namen ein und tippt
+      auf „Spiel starten“. Wer dran ist, tippt auf „Würfeln“.</p>
+    <p><strong>Was bedeuten die Würfel?</strong> Der helle Würfel bestimmt das Spiel: Ich hab noch nie, Wahr oder
+      erfunden, Rate mal, Was eher?, Gemeinsam oder Joker. Der blaue Würfel bestimmt die Stufe: Leicht, Warm oder Tief.
+      Tiefe Karten sind persönlich, nie sexuell.</p>
+    <p><strong>Eine Karte ist mir zu persönlich.</strong> Tippe auf „Passen“. Alle können jederzeit bei jeder Karte passen,
+      ohne Grund. Passen zählt nicht gegen dich.</p>
+    <p><strong>Laut oder heimlich?</strong> Bei „Laut“ bleibt das Handy auf dem Tisch und ihr antwortet laut. Bei
+      „Heimlich“ wird das Handy weitergereicht: Wer die Karte hat, wählt die Antwort, dann wählt die ratende Person ihren
+      Tipp, und das Handy deckt beides auf.</p>
+    <p><strong>Wie wird das Ergebnis berechnet?</strong> Manche Tipps treffen aus purem Glück, deshalb vergleicht das
+      Ergebnis eure Treffer mit dem, was reines Glück ergeben würde. Ein kurzer Abend (weniger als vier Tipps) ergibt noch
+      kein Urteil.</p>
+    <p><strong>Können wir auf unseren eigenen Handys spielen?</strong> Ja. Tippt auf „Jede Person am eigenen Handy“:
+      Eine Person startet das Spiel, die anderen treten mit einem vierstelligen Code bei. Die Handys verbinden sich im
+      selben Raum direkt miteinander; nichts wird über das Internet gesendet. Das iPhone fragt nach der Erlaubnis, Geräte
+      im lokalen Netzwerk zu finden; das Spiel braucht sie nur dafür.</p>
+    <p><strong>Die Handys finden einander nicht.</strong> Prüft auf jedem Handy, dass Roll to Know unter Einstellungen ›
+      Datenschutz &amp; Sicherheit › Lokales Netzwerk erlaubt ist, haltet die Handys nah beieinander, WLAN und Bluetooth
+      eingeschaltet, und prüft den Code.</p>
+    <p><strong>Die App hat sich mitten im Spiel geschlossen.</strong> Öffne sie wieder: Das Spiel geht bei derselben
+      Karte weiter.</p>
+    <p><strong>Wie ändere ich die Sprache oder schalte die Töne aus?</strong> Tippe auf dem Startbildschirm oder am
+      Tisch auf „Einstellungen“.</p>
+    <p><strong>Wo sind unsere Namen und Antworten?</strong> Nur auf eurem Handy. Siehe
+      <a href="privacy.html#de">Datenschutzerklärung</a>.</p>
+
+    <h2>Kontakt</h2>
+    <p>E-Mail <a href="mailto:tuki@someset.eu">tuki@someset.eu</a>. Wir antworten meist innerhalb weniger Tage.</p>
+    <p><a href="privacy.html#de">Datenschutzerklärung</a></p>
+  </section>
+  <hr />
+  <section id="nl" lang="nl">
+    <h1>Roll to Know — Ondersteuning</h1>
+    <p>Roll to Know is een vragenspel voor één telefoon die rond de tafel gaat: voor een stel, vrienden of een gezin,
+      2–6 spelers. Twee dobbelstenen kiezen het spel en het niveau, en de anderen raden je antwoord voordat je het
+      onthult. Aan het eind vertelt een verzegelde envelop hoe goed jullie elkaar kennen, gecorrigeerd voor geluk. Geen
+      internet, geen account en geen reclame.</p>
+
+    <h2>Vragen</h2>
+    <p><strong>Hoe beginnen we?</strong> Kies wie er speelt (Stel, Vrienden of Gezin), vul jullie namen in en tik op
+      Start het spel. Wie aan de beurt is, tikt op Gooi de dobbelstenen.</p>
+    <p><strong>Wat betekenen de dobbelstenen?</strong> De lichte dobbelsteen kiest het spel: Ik heb nog nooit, Waar of
+      verzonnen, Raad mij, Welke?, Samen of Joker. De blauwe dobbelsteen kiest het niveau: Licht, Warm of Diep. Diepe
+      kaarten zijn persoonlijk, nooit seksueel.</p>
+    <p><strong>Een kaart voelt te persoonlijk.</strong> Tik op Overslaan. Iedereen kan elke kaart overslaan, op elk
+      moment, zonder reden. Overslaan telt niet in je nadeel.</p>
+    <p><strong>Hardop of in het geheim?</strong> Bij Hardop blijft de telefoon op tafel liggen en antwoorden jullie
+      hardop. Bij In het geheim gaat de telefoon rond: wie de kaart heeft, kiest het antwoord, daarna kiest degene die raadt een gok, en de telefoon toont ze allebei.</p>
+    <p><strong>Hoe wordt de uitslag berekend?</strong> Sommige gokken zijn toevallig raak, dus de uitslag vergelijkt jullie
+      treffers met wat geluk alleen zou opleveren. Een korte avond (minder dan vier gokken) geeft nog geen oordeel.</p>
+    <p><strong>Kunnen we op onze eigen telefoons spelen?</strong> Ja. Tik op Speel op jullie eigen telefoons: één speler
+      start het spel en de anderen doen mee met een viercijferige code. De telefoons maken in dezelfde kamer direct
+      verbinding met elkaar; er wordt niets via internet verstuurd. De iPhone vraagt toestemming om apparaten op het
+      lokale netwerk te vinden; het spel heeft die alleen hiervoor nodig.</p>
+    <p><strong>De telefoons vinden elkaar niet.</strong> Controleer op elke telefoon dat Lokaal netwerk is toegestaan
+      voor Roll to Know in Instellingen › Privacy en beveiliging › Lokaal netwerk, houd de telefoons dicht bij elkaar met
+      wifi en Bluetooth aan, en controleer de code.</p>
+    <p><strong>De app is midden in een spel afgesloten.</strong> Open hem opnieuw: het spel gaat verder bij dezelfde kaart.</p>
+    <p><strong>Hoe verander ik de taal of zet ik de geluiden uit?</strong> Tik op Instellingen in het startscherm of aan
+      tafel.</p>
+    <p><strong>Waar staan onze namen en antwoorden?</strong> Alleen op jullie telefoon. Zie het
+      <a href="privacy.html#nl">privacybeleid</a>.</p>
+
+    <h2>Contact</h2>
+    <p>E-mail <a href="mailto:tuki@someset.eu">tuki@someset.eu</a>. We antwoorden meestal binnen een paar dagen.</p>
+    <p><a href="privacy.html#nl">Privacybeleid</a></p>
+  </section>
+  <hr />
+  <section id="fr" lang="fr">
+    <h1>Roll to Know — Assistance</h1>
+    <p>Roll to Know est un jeu de questions sur un seul téléphone qui passe autour de la table : en couple, entre amis ou
+      en famille, de 2 à 6 joueurs. Deux dés choisissent le jeu et le niveau, et les autres devinent ta réponse avant que
+      tu la révèles. À la fin, une enveloppe scellée révèle à quel point vous vous connaissez, une fois la part du hasard retirée. Sans
+      internet, sans compte et sans publicité.</p>
+
+    <h2>Questions fréquentes</h2>
+    <p><strong>Comment commencer ?</strong> Choisissez qui joue (En couple, Entre amis ou En famille), écrivez vos
+      prénoms et touchez Lancer la partie. La personne dont c’est le tour touche Lancer les dés.</p>
+    <p><strong>Que signifient les dés ?</strong> Le dé clair choisit le jeu : Je n’ai jamais, Vrai ou inventé, Devine ma
+      réponse, Ceci ou cela ?, Ensemble ou Joker. Le dé bleu choisit le niveau : Léger, Chaleureux ou Profond. Les cartes
+      Profond sont personnelles, jamais sexuelles.</p>
+    <p><strong>Une carte est trop personnelle.</strong> Touche Passer. Chacun peut passer n’importe quelle carte, à tout
+      moment, sans se justifier. Passer ne compte pas contre toi.</p>
+    <p><strong>À voix haute ou en secret ?</strong> À voix haute, le téléphone reste sur la table et vous répondez à
+      voix haute. En secret, le téléphone passe de main en main : la personne dont c’est la carte choisit sa réponse,
+      puis celle qui devine choisit sa supposition, et le téléphone révèle les deux.</p>
+    <p><strong>Comment le résultat est-il calculé ?</strong> Certaines suppositions tombent juste par pur hasard : le
+      résultat compare donc vos bonnes réponses à ce que le hasard seul donnerait. Une soirée courte (moins de quatre
+      suppositions) ne donne pas encore de verdict.</p>
+    <p><strong>Peut-on jouer chacun sur son téléphone ?</strong> Oui. Touchez Jouer sur plusieurs téléphones : une
+      personne lance la partie et les autres la rejoignent avec un code à quatre chiffres. Les téléphones se connectent
+      directement entre eux dans la même pièce ; rien n’est envoyé sur internet. L’iPhone demande l’autorisation de
+      trouver des appareils sur le réseau local ; le jeu en a besoin uniquement pour cela.</p>
+    <p><strong>Les téléphones ne se détectent pas.</strong> Vérifiez sur chaque téléphone que Réseau local est autorisé
+      pour Roll to Know dans Réglages › Confidentialité et sécurité › Réseau local, gardez les téléphones près les uns
+      des autres avec le Wi-Fi et le Bluetooth activés, et vérifiez le code.</p>
+    <p><strong>L’app s’est fermée en pleine partie.</strong> Rouvre-la : la partie reprend à la même carte.</p>
+    <p><strong>Comment changer la langue ou couper les sons ?</strong> Touche Réglages sur l’écran d’accueil ou sur la
+      table.</p>
+    <p><strong>Où sont nos prénoms et nos réponses ?</strong> Uniquement sur votre téléphone. Consultez la <a href="privacy.html#fr">politique
+      de confidentialité</a>.</p>
+
+    <h2>Contact</h2>
+    <p>E-mail : <a href="mailto:tuki@someset.eu">tuki@someset.eu</a>. Nous répondons généralement sous quelques jours.</p>
+    <p><a href="privacy.html#fr">Politique de confidentialité</a></p>
+  </section>
+  <hr />
+  <section id="it" lang="it">
+    <h1>Roll to Know — Assistenza</h1>
+    <p>Roll to Know è un gioco di domande su un solo telefono che passa di mano in mano intorno al tavolo: per una
+      coppia, amici o una famiglia, da 2 a 6 giocatori. Due dadi scelgono il gioco e il livello, e gli altri indovinano
+      la tua risposta prima che tu la riveli. Alla fine una busta sigillata rivela quanto vi conoscete, al netto della
+      fortuna. Niente internet, niente account e niente pubblicità.</p>
+
+    <h2>Domande frequenti</h2>
+    <p><strong>Come si inizia?</strong> Scegliete chi gioca (Coppia, Tra amici o Famiglia), scrivete i vostri nomi e
+      toccate Inizia partita. Chi è di turno tocca Tira i dadi.</p>
+    <p><strong>Cosa significano i dadi?</strong> Il dado chiaro sceglie il gioco: Non ho mai, Vero o inventato,
+      Indovinami, Quale?, Insieme o Jolly. Il dado blu sceglie il livello: Leggero, Caloroso o Profondo. Le carte
+      Profondo sono personali, mai sessuali.</p>
+    <p><strong>Una carta sembra troppo personale.</strong> Tocca Passa. Chiunque può passare qualsiasi carta, in
+      qualsiasi momento, senza dare spiegazioni. Passare non ti penalizza.</p>
+    <p><strong>Ad alta voce o in segreto?</strong> Ad alta voce, il telefono resta sul tavolo e rispondete a voce. In
+      segreto, il telefono passa di mano in mano: chi ha la carta sceglie la risposta, poi chi indovina sceglie la sua
+      ipotesi, e il telefono le rivela entrambe.</p>
+    <p><strong>Come si calcola il risultato?</strong> Alcune risposte si indovinano per pura fortuna, quindi il risultato
+      confronta i vostri centri con quelli che darebbe la sola fortuna. Una serata breve (meno di quattro ipotesi) non dà
+      ancora un verdetto.</p>
+    <p><strong>Possiamo giocare ognuno sul proprio telefono?</strong> Sì. Toccate Gioca su più telefoni: una persona
+      avvia la partita e le altre si uniscono con un codice di quattro cifre. I telefoni si collegano direttamente tra
+      loro nella stessa stanza; niente viene inviato su internet. L’iPhone chiede il permesso di trovare dispositivi
+      sulla rete locale; il gioco ne ha bisogno solo per questo.</p>
+    <p><strong>I telefoni non si rilevano a vicenda.</strong> Su ogni telefono controllate che Rete locale sia consentita per Roll
+      to Know in Impostazioni › Privacy e sicurezza › Rete locale, tenete i telefoni vicini con Wi-Fi e Bluetooth attivi
+      e controllate il codice.</p>
+    <p><strong>L’app si è chiusa a metà partita.</strong> Riaprila: la partita riprende dalla stessa carta.</p>
+    <p><strong>Come cambio la lingua o disattivo i suoni?</strong> Tocca Impostazioni nella schermata iniziale o sul
+      tavolo.</p>
+    <p><strong>Dove sono i nostri nomi e le nostre risposte?</strong> Solo sul vostro telefono. Leggi
+      l’<a href="privacy.html#it">informativa sulla privacy</a>.</p>
+
+    <h2>Contatti</h2>
+    <p>Email <a href="mailto:tuki@someset.eu">tuki@someset.eu</a>. Di solito rispondiamo entro pochi giorni.</p>
+    <p><a href="privacy.html#it">Informativa sulla privacy</a></p>
+  </section>
+  <hr />
+  <section id="es" lang="es">
+    <h1>Roll to Know — Ayuda</h1>
+    <p>Roll to Know es un juego de preguntas para un solo teléfono que va pasando alrededor de la mesa: para una pareja,
+      amistades o una familia, de 2 a 6 personas. Dos dados eligen el juego y el nivel, y los demás adivinan tu respuesta
+      antes de que la reveles. Al final, un sobre sellado revela hasta qué punto os conocéis, descontando la suerte. Sin
+      internet, sin cuenta y sin anuncios.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <p><strong>¿Cómo empezamos?</strong> Elegid quién juega (Pareja, Amistades o Familia), escribid vuestros nombres y
+      tocad Empezar partida. Quien tenga el turno toca Tirar los dados.</p>
+    <p><strong>¿Qué significan los dados?</strong> El dado claro elige el juego: Yo nunca, Verdad o invento, Adivíname,
+      ¿Cuál?, En equipo o Comodín. El dado azul elige el nivel: Ligero, Cálido o Profundo. Las cartas de nivel Profundo son
+      personales, nunca sexuales.</p>
+    <p><strong>Una carta resulta demasiado personal.</strong> Toca Pasar. Cualquiera puede pasar cualquier carta, en
+      cualquier momento, sin dar explicaciones. Pasar no cuenta en tu contra.</p>
+    <p><strong>¿En voz alta o en secreto?</strong> En voz alta, el teléfono se queda sobre la mesa y respondéis en voz
+      alta. En secreto, el teléfono va de mano en mano: quien protagoniza la carta elige la respuesta, luego quien
+      adivina elige su apuesta, y el teléfono revela las dos.</p>
+    <p><strong>¿Cómo se calcula el resultado?</strong> Algunos aciertos son pura suerte, así que el resultado compara
+      vuestros aciertos con los que daría la suerte por sí sola. Una velada corta (menos de cuatro apuestas) todavía no
+      da veredicto.</p>
+    <p><strong>¿Podemos jugar cada cual en su teléfono?</strong> Sí. Tocad Jugar cada cual en su teléfono: una persona
+      empieza la partida y las demás se unen con un código de cuatro cifras. Los teléfonos se conectan directamente
+      entre sí en la misma habitación; no se envía nada por internet. El iPhone pide permiso para buscar dispositivos en
+      la red local; el juego solo lo necesita para esto.</p>
+    <p><strong>Los teléfonos no se encuentran.</strong> Comprobad en cada teléfono que Red local esté permitida para Roll
+      to Know en Ajustes › Privacidad y seguridad › Red local, mantened los teléfonos cerca con el Wi-Fi y el Bluetooth
+      activados, y revisad el código.</p>
+    <p><strong>La app se cerró en mitad de la partida.</strong> Vuelve a abrirla: la partida continúa desde la misma
+      carta.</p>
+    <p><strong>¿Cómo cambio el idioma o quito los sonidos?</strong> Toca Ajustes en la pantalla de inicio o en la
+      mesa.</p>
+    <p><strong>¿Dónde están nuestros nombres y respuestas?</strong> Solo en vuestro teléfono. Consulta la <a href="privacy.html#es">política
+      de privacidad</a>.</p>
+
+    <h2>Contacto</h2>
+    <p>Correo: <a href="mailto:tuki@someset.eu">tuki@someset.eu</a>. Solemos responder en pocos días.</p>
+    <p><a href="privacy.html#es">Política de privacidad</a></p>
+  </section>
+  <hr />
+  <section id="pt-BR" lang="pt-BR">
+    <h1>Roll to Know — Suporte</h1>
+    <p>Roll to Know é um jogo de perguntas para um só celular que passa ao redor da mesa: para um casal, amigos ou uma
+      família, de 2 a 6 pessoas. Dois dados escolhem o jogo e o nível, e os outros adivinham sua resposta antes que você
+      a revele. No final, um envelope lacrado revela o quanto vocês se conhecem, descontando a sorte. Sem internet, sem
+      conta e sem anúncios.</p>
+
+    <h2>Dúvidas</h2>
+    <p><strong>Como começamos?</strong> Escolham quem vai jogar (Casal, Amigos ou Família), escrevam seus nomes e
+      toquem em Começar partida. Quem estiver na vez toca em Jogar os dados.</p>
+    <p><strong>O que os dados significam?</strong> O dado claro escolhe o jogo: Eu nunca, Verdade ou invenção, Leia
+      minha mente, Qual dos dois?, Em conjunto ou Curinga. O dado azul escolhe o nível: Leve, Caloroso ou Profundo. As
+      cartas Profundo são pessoais, nunca sexuais.</p>
+    <p><strong>Uma carta parece pessoal demais.</strong> Toque em Passar. Qualquer pessoa pode passar qualquer carta, a
+      qualquer momento, sem dar motivo. Passar não conta contra você.</p>
+    <p><strong>Em voz alta ou em segredo?</strong> Em voz alta, o celular fica na mesa e vocês respondem em voz alta. Em
+      segredo, o celular passa de mão em mão: quem é o foco da carta escolhe a resposta, depois quem adivinha escolhe o
+      palpite, e o celular revela os dois.</p>
+    <p><strong>Como o resultado é calculado?</strong> Alguns palpites acertam por pura sorte, então o resultado compara
+      os acertos de vocês com o que a sorte sozinha daria. Uma noite curta (menos de quatro palpites) ainda não dá
+      veredito.</p>
+    <p><strong>Podemos jogar cada um no seu celular?</strong> Sim. Toquem em Jogar em vários celulares: uma pessoa inicia
+      a partida e as outras entram com um código de quatro dígitos. Os celulares se conectam diretamente entre si na
+      mesma sala; nada é enviado pela internet. O iPhone pede permissão para encontrar dispositivos na rede local; o
+      jogo só precisa disso para esse recurso.</p>
+    <p><strong>Os celulares não se encontram.</strong> Verifiquem em cada celular se Rede Local está permitida para o
+      Roll to Know em Ajustes › Privacidade e Segurança › Rede Local, mantenham os celulares próximos com Wi-Fi e
+      Bluetooth ativados e confiram o código.</p>
+    <p><strong>O app fechou no meio da partida.</strong> Abra de novo: a partida continua a partir da mesma carta.</p>
+    <p><strong>Como mudo o idioma ou desligo os sons?</strong> Toque em Ajustes na tela inicial ou na mesa.</p>
+    <p><strong>Onde ficam nossos nomes e respostas?</strong> Só no seu celular. Veja a <a href="privacy.html#pt-BR">política
+      de privacidade</a>.</p>
+
+    <h2>Contato</h2>
+    <p>E-mail: <a href="mailto:tuki@someset.eu">tuki@someset.eu</a>. Costumamos responder em poucos dias.</p>
+    <p><a href="privacy.html#pt-BR">Política de Privacidade</a></p>
+  </section>
+  <hr />
+  <section id="pt-PT" lang="pt-PT">
+    <h1>Roll to Know — Apoio</h1>
+    <p>Roll to Know é um jogo de perguntas para um só telemóvel que passa à volta da mesa: para um casal, amigos ou uma
+      família, de 2 a 6 pessoas. Dois dados escolhem o jogo e o nível, e os outros adivinham a tua resposta antes de a
+      revelares. No fim, um envelope selado revela até que ponto se conhecem, descontando a sorte. Sem internet, sem
+      conta e sem anúncios.</p>
+
+    <h2>Perguntas frequentes</h2>
+    <p><strong>Como começamos?</strong> Escolham quem joga (Casal, Amigos ou Família), escrevam os vossos nomes e toquem
+      em Começar o jogo. Quem tiver a vez toca em Lançar os dados.</p>
+    <p><strong>O que significam os dados?</strong> O dado claro escolhe o jogo: Eu nunca, Verdade ou invenção, Lê-me a
+      mente, Qual dos dois?, Em conjunto ou Joker. O dado azul escolhe o nível: Leve, Caloroso ou Profundo. As cartas
+      Profundo são pessoais, nunca sexuais.</p>
+    <p><strong>Uma carta parece demasiado pessoal.</strong> Toca em Passar. Qualquer pessoa pode passar qualquer carta,
+      a qualquer momento, sem dar motivo. Passar não conta contra ti.</p>
+    <p><strong>Em voz alta ou em segredo?</strong> Em voz alta, o telemóvel fica na mesa e respondem em voz alta. Em
+      segredo, o telemóvel passa de mão em mão: quem é o foco da carta escolhe a resposta, depois quem adivinha escolhe
+      o palpite, e o telemóvel revela os dois.</p>
+    <p><strong>Como é calculado o resultado?</strong> Alguns palpites acertam por pura sorte, por isso o resultado
+      compara os vossos acertos com o que a sorte sozinha daria. Uma noite curta (menos de quatro palpites) ainda não dá
+      veredicto.</p>
+    <p><strong>Podemos jogar cada um no seu telemóvel?</strong> Sim. Toquem em Jogar em vários telemóveis: uma pessoa
+      inicia o jogo e as outras entram com um código de quatro dígitos. Os telemóveis ligam-se diretamente entre si na
+      mesma sala; nada é enviado pela internet. O iPhone pede autorização para encontrar dispositivos na rede local; o
+      jogo só precisa dela para isto.</p>
+    <p><strong>Os telemóveis não se encontram.</strong> Confirmem em cada telemóvel que Rede local está permitida para o
+      Roll to Know em Definições › Privacidade e segurança › Rede local, mantenham os telemóveis perto uns dos outros com
+      o Wi-Fi e o Bluetooth ativados e verifiquem o código.</p>
+    <p><strong>A app fechou a meio do jogo.</strong> Abre-a de novo: o jogo continua na mesma carta.</p>
+    <p><strong>Como mudo a língua ou desligo os sons?</strong> Toca em Definições no ecrã inicial ou na mesa.</p>
+    <p><strong>Onde ficam os nossos nomes e respostas?</strong> Só no vosso telemóvel. Consulta a <a href="privacy.html#pt-PT">política
+      de privacidade</a>.</p>
+
+    <h2>Contacto</h2>
+    <p>E-mail: <a href="mailto:tuki@someset.eu">tuki@someset.eu</a>. Normalmente respondemos em poucos dias.</p>
+    <p><a href="privacy.html#pt-PT">Política de privacidade</a></p>
+  </section>
+  <hr />
+  <section id="pl" lang="pl">
+    <h1>Roll to Know — Pomoc</h1>
+    <p>Roll to Know to gra w pytania na jeden telefon, który krąży wokół stołu: dla pary, przyjaciół albo rodziny, 2–6
+      graczy. Dwie kości wybierają grę i poziom, a pozostali zgadują twoją odpowiedź, zanim ją odsłonisz. Na koniec
+      zapieczętowana koperta pokazuje, jak dobrze się znacie, z poprawką na szczęście. Bez internetu, bez konta i bez reklam.</p>
+
+    <h2>Pytania</h2>
+    <p><strong>Jak zacząć?</strong> Wybierzcie, kto gra (Para, Przyjaciele albo Rodzina), wpiszcie imiona i dotknijcie
+      Zacznij grę. Osoba, której jest kolej, dotyka Rzuć kośćmi.</p>
+    <p><strong>Co oznaczają kości?</strong> Jasna kość wybiera grę: Nigdy nie, Prawda czy fikcja, Zgadnij mnie,
+      Co wybieram?, Razem albo Joker. Niebieska kość wybiera poziom: Lekki, Ciepły albo Głęboki. Głębokie karty są
+      osobiste, nigdy seksualne.</p>
+    <p><strong>Karta wydaje się zbyt osobista.</strong> Dotknij Pomiń. Każdy może pominąć dowolną kartę, w dowolnej
+      chwili, bez podawania powodu. Pominięcie nie działa na twoją niekorzyść.</p>
+    <p><strong>Na głos czy w tajemnicy?</strong> W trybie Na głos telefon leży na stole, a odpowiadacie na głos. W trybie W tajemnicy
+      podajecie telefon z rąk do rąk: osoba, której dotyczy karta, wybiera odpowiedź, potem osoba zgadująca wybiera
+      typ, a telefon pokazuje jedno i drugie.</p>
+    <p><strong>Jak liczony jest wynik?</strong> Część trafień to czysty przypadek, więc wynik porównuje wasze trafienia
+      z tym, co dałoby samo szczęście. Krótki wieczór (mniej niż cztery typy) nie daje jeszcze werdyktu.</p>
+    <p><strong>Czy możemy grać na własnych telefonach?</strong> Tak. Dotknijcie Gra na kilku telefonach: jedna osoba
+      zakłada grę, a pozostałe dołączają do niej czterocyfrowym kodem. Telefony łączą się ze sobą bezpośrednio w tym
+      samym pokoju; nic nie jest wysyłane przez internet. iPhone poprosi o pozwolenie na wyszukiwanie urządzeń w sieci
+      lokalnej; gra potrzebuje go tylko do tego.</p>
+    <p><strong>Telefony nie widzą się nawzajem.</strong> Sprawdźcie na każdym telefonie, czy Roll to Know ma włączoną
+      sieć lokalną w Ustawienia › Prywatność i ochrona › Sieć lokalna, trzymajcie telefony blisko siebie z włączonym
+      Wi-Fi i Bluetooth i sprawdźcie kod.</p>
+    <p><strong>Aplikacja zamknęła się w trakcie gry.</strong> Otwórz ją ponownie: gra toczy się dalej od tej samej karty.</p>
+    <p><strong>Jak zmienić język albo wyłączyć dźwięki?</strong> Dotknij Ustawienia na ekranie startowym albo przy
+      stole.</p>
+    <p><strong>Gdzie są nasze imiona i odpowiedzi?</strong> Tylko na waszym telefonie. Zobacz <a href="privacy.html#pl">politykę
+      prywatności</a>.</p>
+
+    <h2>Kontakt</h2>
+    <p>E-mail: <a href="mailto:tuki@someset.eu">tuki@someset.eu</a>. Zwykle odpowiadamy w ciągu kilku dni.</p>
+    <p><a href="privacy.html#pl">Polityka prywatności</a></p>
+  </section>
+  <hr />
+  <section id="cs" lang="cs">
+    <h1>Roll to Know — Podpora</h1>
+    <p>Roll to Know je hra s otázkami pro jeden telefon, který koluje kolem stolu: pro pár, přátele nebo rodinu, 2–6
+      hráčů. Dvě kostky vyberou hru a úroveň a ostatní hádají tvoji odpověď dřív, než ji odhalíš. Na konci zapečetěná
+      obálka prozradí, jak dobře se znáte, s ohledem na náhodu. Žádný internet, žádný účet a žádné reklamy.</p>
+
+    <h2>Otázky</h2>
+    <p><strong>Jak začít?</strong> Vyberte, kdo hraje (Pár, Přátelé nebo Rodina), napište svá jména a klepněte na Začít
+      hru. Kdo je na tahu, klepne na Hodit kostkami.</p>
+    <p><strong>Co znamenají kostky?</strong> Světlá kostka vybírá hru: Já nikdy, Pravda, nebo výmysl, Uhodni mě,
+      Co spíš?, Společně nebo Žolík. Modrá kostka vybírá úroveň: Lehká, Vřelá nebo Hluboká. Hluboké karty jsou osobní,
+      nikdy sexuální.</p>
+    <p><strong>Karta je moc osobní.</strong> Klepni na Vynechat. Kdokoli může kteroukoli kartu kdykoli vynechat, bez udání
+      důvodu. Vynechání tě nijak neznevýhodní.</p>
+    <p><strong>Nahlas, nebo tajně?</strong> V režimu Nahlas zůstává telefon na stole a odpovídáte nahlas. V režimu Tajně si telefon
+      podáváte: na koho karta padla, vybere odpověď, pak hádající vybere tip a telefon ukáže obojí.</p>
+    <p><strong>Jak se počítá výsledek?</strong> Některé tipy se trefí čistou náhodou, a tak výsledek porovnává vaše zásahy
+      s tím, co by dala samotná náhoda. Krátký večer (méně než čtyři tipy) ještě verdikt nedá.</p>
+    <p><strong>Můžeme hrát na vlastních telefonech?</strong> Ano. Klepněte na Každý na svém telefonu: jeden hráč hru
+      založí a ostatní se připojí čtyřmístným kódem. Telefony se spojí přímo mezi sebou ve stejné místnosti; přes
+      internet se nic neposílá. iPhone požádá o povolení vyhledávat zařízení v místní síti; hra ho potřebuje jen
+      k tomuto účelu.</p>
+    <p><strong>Telefony se navzájem nenajdou.</strong> Na každém telefonu zkontrolujte, že má Roll to Know povolenou místní
+      síť v Nastavení › Soukromí a zabezpečení › Místní síť, držte telefony blízko sebe se zapnutou Wi-Fi a Bluetooth
+      a ověřte kód.</p>
+    <p><strong>Aplikace se zavřela uprostřed hry.</strong> Otevři ji znovu: hra pokračuje od stejné karty.</p>
+    <p><strong>Jak změním jazyk nebo vypnu zvuky?</strong> Klepni na Nastavení na úvodní obrazovce nebo u stolu.</p>
+    <p><strong>Kde jsou naše jména a odpovědi?</strong> Jen ve vašem telefonu. Viz <a href="privacy.html#cs">zásady
+      ochrany soukromí</a>.</p>
+
+    <h2>Kontakt</h2>
+    <p>E-mail <a href="mailto:tuki@someset.eu">tuki@someset.eu</a>. Obvykle odpovídáme do několika dní.</p>
+    <p><a href="privacy.html#cs">Zásady ochrany soukromí</a></p>
+  </section>
+  <hr />
+  <section id="hu" lang="hu">
+    <h1>Roll to Know — Támogatás</h1>
+    <p>A Roll to Know kérdésjáték egyetlen telefonra, amely körbejár az asztalnál: pároknak, barátoknak vagy családoknak,
+      2–6 játékos számára. Két kocka választja ki a játékot és a szintet, a többiek pedig megtippelik a válaszodat,
+      mielőtt felfednéd. A végén egy lepecsételt boríték elárulja, mennyire ismeritek egymást, a szerencsét levonva.
+      Nincs internet, fiók és hirdetés.</p>
+
+    <h2>Kérdések</h2>
+    <p><strong>Hogyan kezdjük?</strong> Válasszátok ki, kik játszanak (Pár, Barátok vagy Család), írjátok be a neveteket,
+      és koppintsatok a Játék indítása gombra. Aki soron következik, a Dobj a kockákkal gombra koppint.</p>
+    <p><strong>Mit jelentenek a kockák?</strong> A világos kocka a játékot választja ki: Én még soha, Igaz vagy kitalált,
+      Találd ki rólam, Melyik?, Együtt vagy Joker. A kék kocka a szintet: Könnyű, Meleg vagy Mély. A mély kártyák
+      személyesek, sosem szexuálisak.</p>
+    <p><strong>Egy kártya túl személyes.</strong> Koppints a Passz gombra. Bárki, bármikor passzolhat bármelyik kártyánál,
+      indoklás nélkül. A passzért nem jár hátrány.</p>
+    <p><strong>Hangosan vagy titokban?</strong> Hangosan módban a telefon az asztalon marad, és hangosan válaszoltok. Titokban módban
+      körbeadjátok a telefont: akiről a kártya szól, kiválasztja a választ, aztán a tippelő kiválasztja a tippet, és a
+      telefon mindkettőt felfedi.</p>
+    <p><strong>Hogyan számoljuk az eredményt?</strong> Néhány tipp puszta szerencséből talál, ezért az eredmény összeveti a
+      találataitokat azzal, amit a puszta szerencse adna. Egy rövid este (négynél kevesebb tipp) még nem ad ítéletet.</p>
+    <p><strong>Játszhatunk a saját telefonunkon?</strong> Igen. Koppintsatok a Játék saját telefonokon gombra: egy játékos
+      elindítja a játékot, a többiek pedig egy négyjegyű kóddal csatlakoznak. A telefonok ugyanabban a szobában
+      közvetlenül kapcsolódnak egymáshoz; semmi nem megy át az interneten. Az iPhone engedélyt kér az eszközök keresésére
+      a helyi hálózaton; a játéknak csak ehhez kell.</p>
+    <p><strong>A telefonok nem találják egymást.</strong> Minden telefonon ellenőrizzétek, hogy a Roll to Know számára
+      engedélyezve van-e a helyi hálózat itt: Beállítások › Adatvédelem és biztonság › Helyi hálózat. Tartsátok a
+      telefonokat közel egymáshoz, bekapcsolt Wi-Fi-vel és Bluetooth-szal, és ellenőrizzétek a kódot.</p>
+    <p><strong>Az app bezárult játék közben.</strong> Nyisd meg újra: a játék ugyanattól a kártyától folytatódik.</p>
+    <p><strong>Hogyan tudom megváltoztatni a nyelvet vagy kikapcsolni a hangokat?</strong> Koppints a Beállítások gombra a
+      kezdőképernyőn vagy az asztalnál.</p>
+    <p><strong>Hol vannak a neveink és a válaszaink?</strong> Csak a telefonotokon. Lásd az <a href="privacy.html#hu">adatvédelmi
+      tájékoztatót</a>.</p>
+
+    <h2>Kapcsolat</h2>
+    <p>E-mail: <a href="mailto:tuki@someset.eu">tuki@someset.eu</a>. Általában néhány napon belül válaszolunk.</p>
+    <p><a href="privacy.html#hu">Adatvédelmi tájékoztató</a></p>
+  </section>
+  <hr />
+  <section id="ro" lang="ro">
+    <h1>Roll to Know — Asistență</h1>
+    <p>Roll to Know este un joc de întrebări pe un singur telefon, care trece pe la fiecare jucător de la masă: pentru
+      un cuplu, prieteni sau o familie, 2–6 jucători. Două zaruri aleg jocul și nivelul, iar ceilalți îți ghicesc
+      răspunsul înainte să-l dezvălui. La final, un plic sigilat dezvăluie cât de bine vă cunoașteți, fără partea de
+      noroc. Fără internet, fără cont și fără reclame.</p>
+
+    <h2>Întrebări frecvente</h2>
+    <p><strong>Cum începem?</strong> Alegeți cine joacă (Cuplu, Prieteni sau Familie), scrieți-vă numele și atingeți
+      Începe jocul. Cine este la rând atinge Aruncă zarurile.</p>
+    <p><strong>Ce înseamnă zarurile?</strong> Zarul deschis la culoare alege jocul: Eu niciodată, Adevărat sau
+      inventat, Ghicește-mă, Care dintre ele?, Împreună sau Joker. Zarul albastru alege nivelul: Ușor, Cald sau Profund.
+      Cărțile Profund sunt personale, niciodată sexuale.</p>
+    <p><strong>O carte pare prea personală.</strong> Atinge Pas. Oricine poate sări peste orice carte, oricând, fără să
+      explice de ce. Nu pierzi nimic dacă dai pas.</p>
+    <p><strong>Cu voce tare sau în secret?</strong> În modul Cu voce tare, telefonul rămâne pe masă și răspundeți cu voce tare.
+      În modul În secret, telefonul trece din mână în mână: persoana a cărei carte este alege răspunsul, apoi persoana care
+      ghicește alege varianta ei, iar telefonul le dezvăluie pe amândouă.</p>
+    <p><strong>Cum se calculează rezultatul?</strong> Unele ghiciri nimeresc din pur noroc, așa că rezultatul compară
+      ghicirile voastre corecte cu cele pe care le-ar da doar norocul. O seară scurtă (mai puțin de patru ghiciri) nu dă încă un
+      verdict.</p>
+    <p><strong>Putem juca fiecare pe propriul telefon?</strong> Da. Atingeți Jucați pe telefoane proprii: o persoană
+      pornește jocul, iar celelalte se alătură cu un cod din patru cifre. Telefoanele se conectează direct între ele, în
+      aceeași cameră; nimic nu este trimis prin internet. iPhone-ul cere permisiunea de a găsi dispozitive în rețeaua
+      locală; jocul are nevoie de ea doar pentru asta.</p>
+    <p><strong>Telefoanele nu se găsesc.</strong> Verificați pe fiecare telefon că Rețea locală este permisă pentru Roll
+      to Know în Configurări › Intimitate și securitate › Rețea locală, țineți telefoanele aproape unul de altul cu
+      Wi-Fi și Bluetooth pornite și verificați codul.</p>
+    <p><strong>Aplicația s-a închis în mijlocul jocului.</strong> Deschide-o din nou: jocul continuă de la aceeași
+      carte.</p>
+    <p><strong>Cum schimb limba sau opresc sunetele?</strong> Atinge Setări pe ecranul de start sau pe masă.</p>
+    <p><strong>Unde sunt numele și răspunsurile noastre?</strong> Doar pe telefonul vostru. Vezi <a href="privacy.html#ro">politica
+      de confidențialitate</a>.</p>
+
+    <h2>Contact</h2>
+    <p>E-mail: <a href="mailto:tuki@someset.eu">tuki@someset.eu</a>. De obicei răspundem în câteva zile.</p>
+    <p><a href="privacy.html#ro">Politica de confidențialitate</a></p>
+  </section>
+  <hr />
+  <section id="el" lang="el">
+    <h1>Roll to Know — Υποστήριξη</h1>
+    <p>Το Roll to Know είναι ένα παιχνίδι ερωτήσεων για ένα κινητό που περνάει από χέρι σε χέρι γύρω από το τραπέζι: για
+      ζευγάρι, φίλους ή οικογένεια, 2–6 παίκτες. Δύο ζάρια διαλέγουν το παιχνίδι και το επίπεδο, και οι άλλοι μαντεύουν
+      την απάντησή σου πριν την αποκαλύψεις. Στο τέλος, ένας σφραγισμένος φάκελος δείχνει πόσο καλά γνωρίζεστε, αφού
+      αφαιρεθεί η τύχη. Χωρίς ίντερνετ, χωρίς λογαριασμό και χωρίς διαφημίσεις.</p>
+
+    <h2>Ερωτήσεις</h2>
+    <p><strong>Πώς ξεκινάμε;</strong> Διαλέξτε ποιοι παίζουν (Ζευγάρι, Φίλοι ή Οικογένεια), γράψτε τα ονόματά σας και
+      πατήστε Έναρξη παιχνιδιού. Μετά, με τη σειρά, πατάτε Ρίξε τα ζάρια.</p>
+    <p><strong>Τι σημαίνουν τα ζάρια;</strong> Το ανοιχτόχρωμο ζάρι διαλέγει το παιχνίδι: Ποτέ δεν έχω, Αλήθεια ή ψέμα,
+      Μάντεψέ με, Ποιο από τα δύο;, Μαζί ή Τζόκερ. Το μπλε ζάρι διαλέγει το επίπεδο: Ελαφρύ, Ζεστό ή Βαθύ. Οι βαθιές
+      κάρτες είναι προσωπικές, ποτέ σεξουαλικές.</p>
+    <p><strong>Μια κάρτα είναι πολύ προσωπική.</strong> Πάτα Πάσο. Όλοι μπορούν να πουν πάσο σε οποιαδήποτε κάρτα,
+      οποιαδήποτε στιγμή, χωρίς να δώσουν εξηγήσεις. Το πάσο δεν μετράει εναντίον σου.</p>
+    <p><strong>Φωναχτά ή κρυφά;</strong> Στο Φωναχτά, το κινητό μένει στο τραπέζι και απαντάτε φωναχτά. Στο Κρυφά, δίνετε το
+      κινητό από χέρι σε χέρι: το άτομο που αφορά η κάρτα διαλέγει την απάντηση, μετά το άτομο που μαντεύει διαλέγει τη
+      μαντεψιά του, και το κινητό αποκαλύπτει και τα δύο.</p>
+    <p><strong>Πώς υπολογίζεται το αποτέλεσμα;</strong> Μερικές μαντεψιές πετυχαίνουν από καθαρή τύχη, γι’ αυτό το αποτέλεσμα
+      συγκρίνει τις επιτυχίες σας με ό,τι θα έδινε μόνο η τύχη. Μια σύντομη βραδιά (λιγότερες από τέσσερις μαντεψιές)
+      δεν δίνει ακόμη ετυμηγορία.</p>
+    <p><strong>Μπορούμε να παίξουμε στα δικά μας κινητά;</strong> Ναι. Πατήστε Παίξτε στα δικά σας κινητά: ένα κινητό
+      ξεκινά το παιχνίδι και τα υπόλοιπα συνδέονται με έναν τετραψήφιο κωδικό. Τα κινητά συνδέονται απευθείας μεταξύ τους
+      στο ίδιο δωμάτιο· τίποτα δεν στέλνεται μέσω ίντερνετ. Το iPhone ζητά άδεια για να βρίσκει συσκευές στο τοπικό
+      δίκτυο· το παιχνίδι τη χρειάζεται μόνο γι’ αυτό.</p>
+    <p><strong>Τα κινητά δεν βρίσκουν το ένα το άλλο.</strong> Ελέγξτε σε κάθε κινητό ότι το Roll to Know έχει άδεια για το
+      τοπικό δίκτυο στις Ρυθμίσεις › Απόρρητο και ασφάλεια › Τοπικό δίκτυο, κρατήστε τα κινητά κοντά με ενεργό Wi-Fi και
+      Bluetooth και ελέγξτε τον κωδικό.</p>
+    <p><strong>Η εφαρμογή έκλεισε στη μέση του παιχνιδιού.</strong> Άνοιξέ την ξανά: το παιχνίδι συνεχίζει από την ίδια
+      κάρτα.</p>
+    <p><strong>Πώς αλλάζω τη γλώσσα ή κλείνω τους ήχους;</strong> Πάτα Ρυθμίσεις στην αρχική οθόνη ή στο τραπέζι.</p>
+    <p><strong>Πού βρίσκονται τα ονόματα και οι απαντήσεις μας;</strong> Μόνο στο κινητό σας. Δείτε την <a href="privacy.html#el">πολιτική
+      απορρήτου</a>.</p>
+
+    <h2>Επικοινωνία</h2>
+    <p>Email: <a href="mailto:tuki@someset.eu">tuki@someset.eu</a>. Συνήθως απαντάμε μέσα σε λίγες μέρες.</p>
+    <p><a href="privacy.html#el">Πολιτική απορρήτου</a></p>
+  </section>
+  <hr />
+  <section id="tr" lang="tr">
+    <h1>Roll to Know — Destek</h1>
+    <p>Roll to Know, masada elden ele dolaşan tek bir telefonla oynanan bir soru oyunudur: bir çift, arkadaşlar ya da bir
+      aile için, 2–6 oyuncu. İki zar oyunu ve seviyeyi seçer, sen cevabını açıklamadan önce diğerleri tahmin eder. Sonunda
+      mühürlü bir zarf, şans payı düşülerek birbirinizi ne kadar iyi tanıdığınızı söyler. İnternet, hesap ve reklam yok.</p>
+
+    <h2>Sorular</h2>
+    <p><strong>Nasıl başlarız?</strong> Kimin oynadığını seçin (Çift, Arkadaşlar veya Aile), isimlerinizi yazın ve
+      “Oyunu başlat” düğmesine dokunun. Sırası gelen oyuncu “Zarları at” düğmesine dokunur.</p>
+    <p><strong>Zarlar ne anlama geliyor?</strong> Açık renkli zar oyunu seçer: Daha önce hiç, Doğru mu uydurma mı, Beni
+      tahmin et, Hangisi?, Birlikte veya Joker. Mavi zar seviyeyi seçer: Hafif, Sıcak veya Derin. Derin kartlar kişiseldir,
+      asla cinsel değildir.</p>
+    <p><strong>Bir kart fazla kişisel geliyor.</strong> “Pas” düğmesine dokun. Herkes istediği kartı, istediği zaman,
+      sebep göstermeden pas geçebilir. Pas geçmek aleyhine sayılmaz.</p>
+    <p><strong>Sesli mi, Gizlice mi?</strong> Sesli oynarken telefon masada kalır ve cevabını yüksek sesle söylersin.
+      Gizlice oynarken telefonu elden ele verirsiniz: kart kimin hakkındaysa o cevabı seçer, sonra tahmin eden tahminini
+      seçer ve telefon ikisini birden gösterir.</p>
+    <p><strong>Sonuç nasıl hesaplanıyor?</strong> Bazı tahminler tamamen şans eseri tutar; bu yüzden sonuç, isabetlerinizi
+      yalnızca şansın vereceğiyle karşılaştırır. Kısa bir akşam (dörtten az tahmin) henüz bir değerlendirme vermez.</p>
+    <p><strong>Kendi telefonlarımızda oynayabilir miyiz?</strong> Evet. “Kendi telefonlarınızda oynayın” düğmesine
+      dokunun: bir oyuncu oyunu başlatır, diğerleri dört haneli bir kodla katılır. Telefonlar aynı odada birbirine
+      doğrudan bağlanır; internet üzerinden hiçbir şey gönderilmez. iPhone, yerel ağdaki aygıtları bulmak için izin ister;
+      oyun bu izni yalnızca bunun için kullanır.</p>
+    <p><strong>Telefonlar birbirini bulamıyor.</strong> Her telefonda Ayarlar › Gizlilik ve Güvenlik › Yerel Ağ
+      bölümünde Roll to Know için Yerel Ağ izninin açık olduğunu kontrol edin, telefonları Wi-Fi ve Bluetooth açıkken
+      birbirine yakın tutun ve kodu kontrol edin.</p>
+    <p><strong>Uygulama oyunun ortasında kapandı.</strong> Yeniden aç: oyun aynı karttan devam eder.</p>
+    <p><strong>Dili nasıl değiştiririm veya sesleri nasıl kapatırım?</strong> Başlangıç ekranında ya da masada
+      “Ayarlar”a dokun.</p>
+    <p><strong>İsimlerimiz ve cevaplarımız nerede?</strong> Yalnızca telefonunuzda. <a href="privacy.html#tr">Gizlilik
+      politikasına</a> bakın.</p>
+
+    <h2>İletişim</h2>
+    <p>E-posta: <a href="mailto:tuki@someset.eu">tuki@someset.eu</a>. Genellikle birkaç gün içinde yanıt veririz.</p>
+    <p><a href="privacy.html#tr">Gizlilik politikası</a></p>
+  </section>
+  <hr />
+  <section id="ru" lang="ru">
+    <h1>Roll to Know — Поддержка</h1>
+    <p>Roll to Know — игра в вопросы на одном телефоне, который передают по кругу: для пары, друзей или семьи, 2–6
+      игроков. Два кубика выбирают игру и уровень, а остальные угадывают твой ответ, прежде чем ты его откроешь. В конце
+      запечатанный конверт покажет, насколько хорошо вы знаете друг друга, с поправкой на удачу. Без интернета, аккаунта и рекламы.</p>
+
+    <h2>Вопросы</h2>
+    <p><strong>Как начать?</strong> Выберите, кто играет («Пара», «Друзья» или «Семья»), впишите имена и нажмите «Начать
+      игру». Игрок, чей сейчас ход, нажимает «Бросить кубики».</p>
+    <p><strong>Что означают кубики?</strong> Светлый кубик выбирает игру: «Я никогда не…», «Правда или выдумка», «Угадай
+      меня», «Что из двух?», «Вместе» или «Джокер». Синий кубик выбирает уровень: «Лёгкий», «Тёплый» или «Глубокий».
+      Глубокие карточки личные, но никогда не сексуальные.</p>
+    <p><strong>Карточка кажется слишком личной.</strong> Нажми «Пас». Любой может пропустить любую карточку в любой
+      момент, без объяснений. Пропуск не идёт тебе в минус.</p>
+    <p><strong>«Вслух» или «Тайно»?</strong> В режиме «Вслух» телефон лежит на столе, и ты отвечаешь вслух. В режиме
+      «Тайно» телефон передают из рук в руки: тот, про кого карточка, выбирает ответ, затем угадывающий выбирает догадку,
+      и телефон показывает оба.</p>
+    <p><strong>Как считается итог?</strong> Некоторые догадки попадают в цель по чистой случайности, поэтому итог
+      сравнивает ваши попадания с тем, что дала бы одна удача. Короткий вечер (меньше четырёх догадок) пока не даёт
+      вердикта.</p>
+    <p><strong>Можно играть на своих телефонах?</strong> Да. Нажмите «Каждый на своём телефоне»: один игрок начинает
+      игру, остальные присоединяются по четырёхзначному коду. Телефоны в одной комнате подключаются напрямую друг к
+      другу; через интернет ничего не отправляется. iPhone спросит разрешение на поиск устройств в локальной сети; игре
+      оно нужно только для этого.</p>
+    <p><strong>Телефоны не находят друг друга.</strong> Проверьте на каждом телефоне, что для Roll to Know разрешена
+      локальная сеть в разделе Настройки › Конфиденциальность и безопасность › Локальная сеть, держите телефоны рядом с
+      включёнными Wi-Fi и Bluetooth и проверьте код.</p>
+    <p><strong>Приложение закрылось посреди игры.</strong> Открой его снова: игра продолжится с той же карточки.</p>
+    <p><strong>Как сменить язык или выключить звуки?</strong> Нажми «Настройки» на стартовом экране или на экране игры.</p>
+    <p><strong>Где хранятся наши имена и ответы?</strong> Только на вашем телефоне. Подробнее — в <a href="privacy.html#ru">политике
+      конфиденциальности</a>.</p>
+
+    <h2>Контакты</h2>
+    <p>Электронная почта: <a href="mailto:tuki@someset.eu">tuki@someset.eu</a>. Обычно мы отвечаем в течение нескольких дней.</p>
+    <p><a href="privacy.html#ru">Политика конфиденциальности</a></p>
+  </section>
+  <hr />
+  <section id="uk" lang="uk">
+    <h1>Roll to Know — Підтримка</h1>
+    <p>Roll to Know — гра в запитання на одному телефоні, який передають по колу: для пари, друзів або родини, 2–6
+      гравців. Два кубики обирають гру й рівень, а інші вгадують твою відповідь, перш ніж ти її відкриєш. Наприкінці
+      запечатаний конверт покаже, наскільки добре ви знаєте одне одного, з поправкою на везіння. Без інтернету, акаунта й реклами.</p>
+
+    <h2>Запитання</h2>
+    <p><strong>Як почати?</strong> Оберіть, хто грає («Пара», «Друзі» або «Сім’я»), впишіть імена й натисніть «Почати
+      гру». Гравець, чия зараз черга, натискає «Кинути кубики».</p>
+    <p><strong>Що означають кубики?</strong> Світлий кубик обирає гру: «Я ніколи не», «Правда чи вигадка», «Вгадай
+      мене», «Що оберу?», «Разом» або «Джокер». Синій кубик обирає рівень: «Легкий», «Теплий» або «Глибокий». Глибокі
+      картки особисті, але ніколи не сексуальні.</p>
+    <p><strong>Картка здається надто особистою.</strong> Натисни «Пас». Будь-хто може пропустити будь-яку картку
+      будь-коли, без пояснень. Пропуск не йде тобі в мінус.</p>
+    <p><strong>«Уголос» чи «Таємно»?</strong> У режимі «Уголос» телефон лежить на столі, і ти відповідаєш уголос. У
+      режимі «Таємно» телефон передають із рук у руки: той, про кого картка, обирає відповідь, потім той, хто вгадує,
+      обирає здогадку, і телефон показує обидві.</p>
+    <p><strong>Як підраховується результат?</strong> Деякі здогадки влучають суто завдяки везінню, тому результат порівнює ваші
+      влучання з тим, що дало б саме везіння. Короткий вечір (менше чотирьох здогадок) ще не дає вердикту.</p>
+    <p><strong>Чи можна грати на своїх телефонах?</strong> Так. Натисніть «Грати на своїх телефонах»: один гравець
+      починає гру, інші приєднуються за чотиризначним кодом. Телефони в одній кімнаті з’єднуються напряму між собою;
+      через інтернет нічого не надсилається. iPhone попросить дозвіл на пошук пристроїв у локальній мережі; грі він
+      потрібен лише для цього.</p>
+    <p><strong>Телефони не знаходять одне одного.</strong> Перевірте на кожному телефоні, що для Roll to Know дозволено
+      локальну мережу в розділі Параметри › Приватність і безпека › Локальна мережа, тримайте телефони поруч з
+      увімкненими Wi-Fi і Bluetooth і перевірте код.</p>
+    <p><strong>Застосунок закрився посеред гри.</strong> Відкрий його знову: гра продовжиться з тієї самої картки.</p>
+    <p><strong>Як змінити мову або вимкнути звуки?</strong> Натисни «Параметри» на стартовому екрані або на екрані гри.</p>
+    <p><strong>Де зберігаються наші імена та відповіді?</strong> Лише на вашому телефоні. Докладніше — у <a href="privacy.html#uk">політиці
+      конфіденційності</a>.</p>
+
+    <h2>Контакти</h2>
+    <p>Електронна пошта: <a href="mailto:tuki@someset.eu">tuki@someset.eu</a>. Зазвичай ми відповідаємо протягом кількох днів.</p>
+    <p><a href="privacy.html#uk">Політика конфіденційності</a></p>
+  </section>
+  <hr />
+  <section id="id" lang="id">
+    <h1>Roll to Know — Dukungan</h1>
+    <p>Roll to Know adalah game pertanyaan untuk satu ponsel yang diedarkan keliling meja: untuk pasangan, teman, atau keluarga, 2–6
+      pemain. Dua dadu memilih permainan dan levelnya, lalu yang lain menebak jawabanmu sebelum kamu mengungkapkannya. Di akhir, amplop
+      tersegel mengungkap seberapa baik kalian saling kenal, setelah faktor keberuntungan diperhitungkan. Tanpa internet, tanpa akun, dan tanpa iklan.</p>
+
+    <h2>Pertanyaan</h2>
+    <p><strong>Bagaimana cara mulai?</strong> Pilih siapa yang bermain (Pasangan, Teman, atau Keluarga), tulis nama kalian, lalu ketuk Mulai
+      main. Pemain yang mendapat giliran mengetuk Lempar dadu.</p>
+    <p><strong>Apa arti dadunya?</strong> Dadu terang memilih permainan: Aku belum pernah, Nyata atau karangan, Tebak aku,
+      Pilih mana?, Bersama, atau Joker. Dadu biru memilih level: Ringan, Hangat, atau Dalam. Kartu Dalam bersifat pribadi, tapi tidak pernah
+      seksual.</p>
+    <p><strong>Ada kartu yang terasa terlalu pribadi.</strong> Ketuk Lewati. Siapa pun boleh melewati kartu apa pun, kapan saja, tanpa perlu alasan.
+      Melewati kartu tidak merugikanmu.</p>
+    <p><strong>Langsung atau diam-diam?</strong> Dalam mode Langsung, ponsel tetap di atas meja dan kamu menjawab dengan suara keras. Dalam mode
+      Diam-diam, ponsel diedarkan: pemilik kartu memilih jawaban, lalu penebak memilih tebakan, dan ponsel
+      mengungkap keduanya.</p>
+    <p><strong>Bagaimana hasilnya dihitung?</strong> Sebagian tebakan benar karena untung semata, jadi hasilnya membandingkan tebakan benar kalian dengan
+      yang akan didapat dari keberuntungan saja. Malam yang singkat (kurang dari empat tebakan) belum menghasilkan penilaian.</p>
+    <p><strong>Bisakah kami main di ponsel masing-masing?</strong> Bisa. Ketuk Main di ponsel masing-masing: satu pemain memulai permainan dan
+      yang lain bergabung dengan kode empat digit. Ponsel-ponsel terhubung langsung satu sama lain dalam satu ruangan; tidak ada yang
+      dikirim lewat internet. iPhone akan meminta izin untuk mencari perangkat di jaringan lokal; game ini memerlukannya hanya
+      untuk fitur ini.</p>
+    <p><strong>Ponsel tidak saling menemukan.</strong> Pastikan Jaringan Lokal diizinkan untuk Roll to Know di Pengaturan
+      › Privasi &amp; Keamanan › Jaringan Lokal di setiap ponsel, dekatkan ponsel satu sama lain dengan Wi-Fi dan
+      Bluetooth menyala, lalu periksa kodenya.</p>
+    <p><strong>Aplikasi tertutup di tengah permainan.</strong> Buka lagi: permainan berlanjut dari kartu yang sama.</p>
+    <p><strong>Bagaimana cara mengganti bahasa atau mematikan suara?</strong> Ketuk Pengaturan di layar awal atau di
+      meja.</p>
+    <p><strong>Di mana nama dan jawaban kami disimpan?</strong> Hanya di ponselmu. Lihat <a href="privacy.html#id">kebijakan
+      privasi</a>.</p>
+
+    <h2>Kontak</h2>
+    <p>Email <a href="mailto:tuki@someset.eu">tuki@someset.eu</a>. Kami biasanya membalas dalam beberapa hari.</p>
+    <p><a href="privacy.html#id">Kebijakan privasi</a></p>
+  </section>
+  <hr />
+  <section id="ja" lang="ja">
+    <h1>Roll to Know — サポート</h1>
+    <p>Roll to Knowは、1台のスマホをテーブルで回して遊ぶ質問ゲームです。カップル、友だち、家族で、2〜6人で遊べます。2つのサイコロがゲームとレベルを決め、あなたが答えを明かす前に、ほかの人がその答えを予想します。最後に封をした封筒が開き、運の要素を差し引いて、おたがいをどれくらい知っているかを教えてくれます。インターネット、アカウント、広告はありません。</p>
+
+    <h2>よくある質問</h2>
+    <p><strong>どうやって始めるの？</strong>遊ぶ相手（カップル、友だち、家族）を選び、名前を入力して「ゲーム開始」をタップします。番が来た人が「サイコロを振る」をタップします。</p>
+    <p><strong>サイコロの意味は？</strong>明るい色のサイコロはゲームを決めます：したことない、ホントかウソか、当ててみて、どっち？、いっしょに、ジョーカー。青いサイコロはレベルを決めます：ライト、ほっこり、ディープ。ディープのカードは個人的な内容ですが、性的な内容はありません。</p>
+    <p><strong>カードが個人的すぎると感じたら。</strong>「パス」をタップしてください。どのカードも、だれでも、いつでも、理由なしでパスできます。パスしても不利にはなりません。</p>
+    <p><strong>「声に出して」と「こっそり」の違いは？</strong>「声に出して」では、スマホをテーブルに置いたまま声に出して答えます。「こっそり」では、スマホを手渡しで回します。カードの持ち主が答えを選び、次に予想する人が予想を選ぶと、スマホが両方を表示します。</p>
+    <p><strong>結果はどう計算されるの？</strong>まぐれで当たる予想もあるので、結果は当たった数を運だけで当たる数と比べて出します。短いゲーム（予想が4回未満）では、まだ判定は出ません。</p>
+    <p><strong>それぞれのスマホで遊べる？</strong>はい。「それぞれのスマホで遊ぶ」をタップします。1人がゲームを始め、ほかの人は4桁のコードで参加します。スマホは同じ部屋で直接つながり、インターネットには何も送信されません。iPhoneがローカルネットワーク上のデバイスを探す許可を求めますが、ゲームがこれを使うのはこの機能だけです。</p>
+    <p><strong>スマホ同士が見つからない。</strong>すべてのスマホで、設定 › プライバシーとセキュリティ › ローカルネットワークでRoll to Knowが許可されているか確認し、Wi-FiとBluetoothをオンにしてスマホを近づけ、コードを確かめてください。</p>
+    <p><strong>ゲームの途中でアプリが閉じてしまった。</strong>もう一度開いてください。同じカードから続きを遊べます。</p>
+    <p><strong>言語を変えたり、音を消したりするには？</strong>スタート画面またはゲーム画面で「設定」をタップします。</p>
+    <p><strong>名前や答えはどこに保存されるの？</strong>あなたのスマホの中だけです。<a href="privacy.html#ja">プライバシーポリシー</a>をご覧ください。</p>
+
+    <h2>お問い合わせ</h2>
+    <p>メール：<a href="mailto:tuki@someset.eu">tuki@someset.eu</a>。通常、数日以内にお返事します。</p>
+    <p><a href="privacy.html#ja">プライバシーポリシー</a></p>
+  </section>
+  <hr />
+  <section id="ko" lang="ko">
+    <h1>Roll to Know — 지원</h1>
+    <p>Roll to Know는 휴대폰 한 대를 테이블에 돌려 가며 하는 질문 게임이에요. 커플, 친구, 가족 누구와도 2~6명이 함께할 수 있어요. 주사위 두 개가 게임과 레벨을 정하고, 답을 공개하기 전에 다른 사람들이 그 답을 맞혀요. 마지막에는 봉인된 봉투가 열리면서, 운으로 맞힌 부분을 빼고 서로를 얼마나 잘 아는지 알려 줘요. 인터넷, 계정, 광고가 없어요.</p>
+
+    <h2>자주 묻는 질문</h2>
+    <p><strong>어떻게 시작하나요?</strong> 누구와 할지(커플, 친구, 가족) 고르고 이름을 입력한 뒤 '게임 시작'을 탭하세요. 차례가 된 사람이 '주사위 굴리기'를 탭해요.</p>
+    <p><strong>주사위는 무슨 뜻인가요?</strong> 밝은 주사위는 게임을 정해요: 한 번도 안 해 봤다, 진짜일까 지어냈을까, 나를 맞혀 봐, 어느 쪽?, 함께, 조커. 파란 주사위는 레벨을 정해요: 가벼움, 따뜻함, 깊음. 깊음 카드는 개인적인 이야기지만 성적인 내용은 절대 없어요.</p>
+    <p><strong>카드가 너무 개인적으로 느껴져요.</strong> '패스'를 탭하세요. 누구든 어떤 카드든 언제든 이유 없이 패스할 수 있어요. 패스해도 불리해지지 않아요.</p>
+    <p><strong>'소리 내어'와 '몰래'는 어떻게 다른가요?</strong> '소리 내어'에서는 휴대폰을 테이블에 둔 채 소리 내어 대답해요. '몰래'에서는 휴대폰을 건네며 돌려요. 카드 주인이 답을 고르고, 이어서 맞히는 사람이 추측을 고르면 휴대폰이 둘 다 보여 줘요.</p>
+    <p><strong>결과는 어떻게 계산되나요?</strong> 어떤 추측은 순전히 운으로 맞기 때문에, 결과는 맞힌 횟수를 운만으로 맞힐 수 있는 횟수와 비교해요. 짧은 게임(추측이 4번 미만)에서는 아직 판정이 나오지 않아요.</p>
+    <p><strong>각자 휴대폰으로 할 수 있나요?</strong> 네. '각자 휴대폰으로 하기'를 탭하세요. 한 사람이 게임을 시작하고, 다른 사람들은 네 자리 코드로 참여해요. 휴대폰들은 같은 방에서 서로 바로 연결되고, 인터넷으로는 아무것도 보내지 않아요. iPhone이 로컬 네트워크에서 기기를 찾을 권한을 요청하는데, 게임은 이 기능에만 그 권한을 사용해요.</p>
+    <p><strong>휴대폰끼리 서로 찾지 못해요.</strong> 모든 휴대폰의 설정 › 개인정보 보호 및 보안 › 로컬 네트워크에서 Roll to Know가 허용되어 있는지 확인하고, Wi-Fi와 Bluetooth를 켠 채 휴대폰을 가까이 두고, 코드를 확인하세요.</p>
+    <p><strong>게임 도중에 앱이 닫혔어요.</strong> 다시 열면 같은 카드에서 이어서 할 수 있어요.</p>
+    <p><strong>언어를 바꾸거나 소리를 끄려면 어떻게 하나요?</strong> 시작 화면이나 테이블에서 '설정'을 탭하세요.</p>
+    <p><strong>이름과 답은 어디에 저장되나요?</strong> 휴대폰에만 저장돼요. <a href="privacy.html#ko">개인정보 처리방침</a>을 확인하세요.</p>
+
+    <h2>문의</h2>
+    <p>이메일 <a href="mailto:tuki@someset.eu">tuki@someset.eu</a>. 보통 며칠 안에 답장해 드려요.</p>
+    <p><a href="privacy.html#ko">개인정보 처리방침</a></p>
+  </section>
+  <hr />
+  <section id="zh-Hant" lang="zh-Hant">
+    <h1>Roll to Know — 支援</h1>
+    <p>Roll to Know 是一款用一支手機在桌邊輪流傳遞的問答遊戲，適合情侶、朋友或家人，2～6 位玩家。兩顆骰子決定玩法和等級，在你揭曉答案之前，其他人要先猜你的答案。最後，密封的信封會揭曉你們有多了解彼此，而且扣除了運氣的成分。不需網路、不用帳號，也沒有廣告。</p>
+
+    <h2>常見問題</h2>
+    <p><strong>要怎麼開始？</strong>選擇誰要玩（情侶、朋友或家人），輸入名字，然後點一下「開始遊戲」。輪到的玩家點一下「擲骰子」。</p>
+    <p><strong>骰子代表什麼？</strong>淺色骰子決定玩法：我從來沒有、真的還是編的、猜猜我、選哪個？、一起來或鬼牌。藍色骰子決定等級：輕鬆、溫暖或深入。深入的卡片比較私人，但絕不涉及性。</p>
+    <p><strong>覺得某張卡太私人了。</strong>點一下「跳過」。任何人都可以隨時跳過任何一張卡，不需要理由。跳過不會對你不利。</p>
+    <p><strong>「大聲說」還是「偷偷答」？</strong>「大聲說」時，手機留在桌上，大家大聲回答。「偷偷答」時，手機輪流傳遞：卡片的主人先選答案，接著猜的人選擇猜測，然後手機同時揭曉兩者。</p>
+    <p><strong>結果怎麼計算？</strong>有些猜測純粹是運氣好猜中的，所以結果會把你們猜中的次數和單靠運氣能猜中的次數相比。很短的一局（少於四次猜測）還不會給出評語。</p>
+    <p><strong>可以各用自己的手機玩嗎？</strong>可以。點一下「各用自己的手機玩」：一位玩家開始遊戲，其他人輸入四位數代碼加入。手機會在同一個房間裡直接互相連線，不會透過網路傳送任何東西。iPhone 會請求在區域網路上尋找裝置的權限，遊戲只有這個功能會用到這項權限。</p>
+    <p><strong>手機找不到彼此。</strong>請在每支手機的「設定」›「隱私權與安全性」›「區域網路」中確認已允許 Roll to Know，讓手機彼此靠近並開啟 Wi-Fi 和藍牙，再檢查代碼是否正確。</p>
+    <p><strong>遊戲進行到一半，App 關閉了。</strong>重新打開就好：遊戲會從同一張卡繼續。</p>
+    <p><strong>要怎麼切換語言或關閉音效？</strong>在開始畫面或牌桌上點一下「設定」。</p>
+    <p><strong>我們的名字和答案存在哪裡？</strong>只存在你的手機裡。請參閱<a href="privacy.html#zh-Hant">隱私權政策</a>。</p>
+
+    <h2>聯絡我們</h2>
+    <p>電子郵件：<a href="mailto:tuki@someset.eu">tuki@someset.eu</a>。我們通常會在幾天內回覆。</p>
+    <p><a href="privacy.html#zh-Hant">隱私權政策</a></p>
+  </section>
+  <footer>© 2026 Someset Oy</footer>
+</body>
+</html>
